@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – TechLoom Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/flowbite@2.2.1/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://unpkg.com/flowbite@2.2.1/dist/flowbite.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <nav class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold text-teal-600">TechLoom Studio</div>
+      <div class="space-x-4">
+        <a href="../../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="text-teal-600">Contact</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="signin.html">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-16 px-4 max-w-4xl mx-auto space-y-10">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold text-teal-600 mb-2">Contact Us</h1>
+      <p class="text-gray-600">We’d love to hear from you. Send us a message using the form below.</p>
+    </div>
+
+    <form action="https://formspree.io/f/mqkrvboj" method="POST" class="bg-white p-8 shadow-lg rounded space-y-6">
+      <div>
+        <label for="name" class="block mb-1 text-sm font-medium text-gray-700">Name</label>
+        <input type="text" name="name" id="name" required class="w-full border border-gray-300 p-3 rounded">
+      </div>
+      <div>
+        <label for="email" class="block mb-1 text-sm font-medium text-gray-700">Email</label>
+        <input type="email" name="email" id="email" required class="w-full border border-gray-300 p-3 rounded">
+      </div>
+      <div>
+        <label for="subject" class="block mb-1 text-sm font-medium text-gray-700">Subject</label>
+        <input type="text" name="subject" id="subject" required class="w-full border border-gray-300 p-3 rounded">
+      </div>
+      <div>
+        <label for="message" class="block mb-1 text-sm font-medium text-gray-700">Message</label>
+        <textarea name="message" id="message" rows="5" required class="w-full border border-gray-300 p-3 rounded"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded hover:bg-teal-700">Send Message</button>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-10">
+      <div class="bg-white p-6 shadow rounded">
+        <h3 class="text-teal-600 font-semibold text-lg">Email</h3>
+        <p class="text-gray-700 mt-1">hello@techloomstudio.com</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded">
+        <h3 class="text-teal-600 font-semibold text-lg">Phone</h3>
+        <p class="text-gray-700 mt-1">+92 1111111111</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded">
+        <h3 class="text-teal-600 font-semibold text-lg">Location</h3>
+        <p class="text-gray-700 mt-1">Lahore, Pakistan</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white text-center p-6 mt-12">
+    <p>© 2025 TechLoom Studio. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
