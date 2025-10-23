@@ -10,64 +10,120 @@
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
 
+  <!-- Navbar -->
   <nav class="bg-white shadow">
     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
       <div class="text-2xl font-bold text-teal-600">TechLoom Studio</div>
       <div class="space-x-4">
         <a href="../../index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="contact.html" class="text-teal-600">Contact</a>
+        <a href="contact.html" class="text-teal-600 font-semibold">Contact</a>
         <a href="signup.html">Sign Up</a>
         <a href="signin.html">Sign In</a>
       </div>
     </div>
   </nav>
 
-  <section class="py-16 px-4 max-w-4xl mx-auto space-y-10">
+  <!-- Contact Section -->
+  <section class="py-16 px-4 max-w-5xl mx-auto space-y-12">
     <div class="text-center">
-      <h1 class="text-4xl font-bold text-teal-600 mb-2">Contact Us</h1>
-      <p class="text-gray-600">We’d love to hear from you. Send us a message using the form below.</p>
+      <h1 class="text-4xl font-bold text-teal-600 mb-3">Contact Us</h1>
+      <p class="text-gray-600">We’d love to hear from you. Get in touch with us through the form or details below.</p>
     </div>
 
-    <form action="https://formspree.io/f/mqkrvboj" method="POST" class="bg-white p-8 shadow-lg rounded space-y-6">
-      <div>
-        <label for="name" class="block mb-1 text-sm font-medium text-gray-700">Name</label>
-        <input type="text" name="name" id="name" required class="w-full border border-gray-300 p-3 rounded">
-      </div>
-      <div>
-        <label for="email" class="block mb-1 text-sm font-medium text-gray-700">Email</label>
-        <input type="email" name="email" id="email" required class="w-full border border-gray-300 p-3 rounded">
-      </div>
-      <div>
-        <label for="subject" class="block mb-1 text-sm font-medium text-gray-700">Subject</label>
-        <input type="text" name="subject" id="subject" required class="w-full border border-gray-300 p-3 rounded">
-      </div>
-      <div>
-        <label for="message" class="block mb-1 text-sm font-medium text-gray-700">Message</label>
-        <textarea name="message" id="message" rows="5" required class="w-full border border-gray-300 p-3 rounded"></textarea>
-      </div>
-      <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded hover:bg-teal-700">Send Message</button>
-    </form>
+    <!-- Grid Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Contact Form -->
+      <form action="https://formspree.io/f/mqkrvboj" method="POST" class="bg-white p-8 shadow-lg rounded space-y-6">
+        <div>
+          <label for="name" class="block mb-1 text-sm font-medium text-gray-700">Name</label>
+          <input type="text" name="name" id="name" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none">
+        </div>
+        <div>
+          <label for="email" class="block mb-1 text-sm font-medium text-gray-700">Email</label>
+          <input type="email" name="email" id="email" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none">
+        </div>
+        <div>
+          <label for="subject" class="block mb-1 text-sm font-medium text-gray-700">Subject</label>
+          <input type="text" name="subject" id="subject" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none">
+        </div>
+        <div>
+          <label for="message" class="block mb-1 text-sm font-medium text-gray-700">Message</label>
+          <textarea name="message" id="message" rows="5" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded hover:bg-teal-700 transition">Send Message</button>
+      </form>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-10">
-      <div class="bg-white p-6 shadow rounded">
-        <h3 class="text-teal-600 font-semibold text-lg">Email</h3>
-        <p class="text-gray-700 mt-1">hello@techloomstudio.com</p>
+      <!-- Contact Details -->
+      <div class="space-y-6">
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-lg font-semibold text-teal-600 mb-2">Our Office</h3>
+          <p class="text-gray-700">TechLoom Studio, Gulberg III, Lahore, Pakistan</p>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-lg font-semibold text-teal-600 mb-2">Email Us</h3>
+          <p class="text-gray-700">hello@techloomstudio.com</p>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-lg font-semibold text-teal-600 mb-2">Call Us</h3>
+          <p class="text-gray-700">+92 111 1111111</p>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-lg font-semibold text-teal-600 mb-2">Working Hours</h3>
+          <p class="text-gray-700">Mon – Fri: 9:00 AM – 6:00 PM<br>Sat – Sun: Closed</p>
+        </div>
+
+        <div class="flex space-x-4 pt-3">
+          <a href="#" class="text-gray-500 hover:text-teal-600"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-gray-500 hover:text-teal-600"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-gray-500 hover:text-teal-600"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="text-gray-500 hover:text-teal-600"><i class="fab fa-instagram"></i></a>
+        </div>
       </div>
-      <div class="bg-white p-6 shadow rounded">
-        <h3 class="text-teal-600 font-semibold text-lg">Phone</h3>
-        <p class="text-gray-700 mt-1">+92 1111111111</p>
+    </div>
+
+    <!-- Google Map -->
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-teal-600 mb-4 text-center">Find Us on Google Maps</h2>
+      <div class="w-full h-96 rounded-lg overflow-hidden shadow-lg">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13614.849421344955!2d74.34701684790035!3d31.52036992456995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391904d8b7e32991%3A0xd54a35f303c6e39f!2sGulberg%20III%2C%20Lahore!5e0!3m2!1sen!2s!4v1697612345678!5m2!1sen!2s"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
       </div>
-      <div class="bg-white p-6 shadow rounded">
-        <h3 class="text-teal-600 font-semibold text-lg">Location</h3>
-        <p class="text-gray-700 mt-1">Lahore, Pakistan</p>
+    </div>
+
+    <!-- FAQ / Help Section -->
+    <div class="mt-16 text-center">
+      <h2 class="text-2xl font-bold text-teal-600 mb-4">Frequently Asked Questions</h2>
+      <div class="max-w-3xl mx-auto space-y-4 text-left">
+        <details class="bg-white shadow rounded p-4">
+          <summary class="font-semibold cursor-pointer text-gray-800">How soon will I get a response?</summary>
+          <p class="mt-2 text-gray-600">Our team usually replies within 24–48 hours during working days.</p>
+        </details>
+
+        <details class="bg-white shadow rounded p-4">
+          <summary class="font-semibold cursor-pointer text-gray-800">Can I visit your office in person?</summary>
+          <p class="mt-2 text-gray-600">Yes! Please schedule a visit by contacting us beforehand via email or phone.</p>
+        </details>
+
+        <details class="bg-white shadow rounded p-4">
+          <summary class="font-semibold cursor-pointer text-gray-800">Do you offer online consultations?</summary>
+          <p class="mt-2 text-gray-600">Absolutely. We can meet over Zoom, Google Meet, or Microsoft Teams as per your preference.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <footer class="bg-gray-800 text-white text-center p-6 mt-12">
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-6 mt-16">
     <p>© 2025 TechLoom Studio. All rights reserved.</p>
   </footer>
 
+  <!-- Font Awesome for social icons -->
+  <script src="https://kit.fontawesome.com/a2e0e6ad4a.js" crossorigin="anonymous"></script>
 </body>
 </html>

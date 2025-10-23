@@ -5,56 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Sign Up – TechLoom Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for eye icon -->
+  <script src="https://kit.fontawesome.com/a2e0e6ad4a.js" crossorigin="anonymous"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
-  <nav class="bg-white shadow">
+
+  <nav class="bg-white shadow fixed w-full top-0 left-0 z-10">
     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
       <div class="text-2xl font-bold text-teal-600">TechLoom Studio</div>
       <div class="space-x-4">
-        <a href="../../index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="signup.html" class="text-teal-600">Sign Up</a>
-        <a href="signin.html">Sign In</a>
+        <a href="../../index.html" class="hover:text-teal-600">Home</a>
+        <a href="about.html" class="hover:text-teal-600">About</a>
+        <a href="contact.html" class="hover:text-teal-600">Contact</a>
+        <a href="signup.html" class="text-teal-600 font-semibold">Sign Up</a>
+        <a href="signin.html" class="hover:text-teal-600">Sign In</a>
       </div>
     </div>
   </nav>
 
-  <section class="max-w-xl mx-auto py-12 px-4">
-    <div class="bg-white p-8 shadow-lg rounded-lg">
+  <section class="flex items-center justify-center min-h-screen px-4 pt-24">
+    <div class="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
       <h2 class="text-3xl font-semibold text-center text-teal-600 mb-6">Create Your Account</h2>
       <form class="space-y-4">
         <div>
           <label class="block text-sm font-medium mb-1">Full Name</label>
-          <input type="text" required class="w-full border border-gray-300 p-3 rounded">
+          <input type="text" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none" placeholder="John Doe">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Email Address</label>
-          <input type="email" required class="w-full border border-gray-300 p-3 rounded">
+          <input type="email" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none" placeholder="you@example.com">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Phone Number</label>
-          <input type="tel" required class="w-full border border-gray-300 p-3 rounded">
+          <input type="tel" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none" placeholder="+92 300 0000000">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Password</label>
-          <input type="password" required class="w-full border border-gray-300 p-3 rounded">
+          <div class="relative">
+            <input type="password" id="password" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none pr-10" placeholder="••••••••">
+            <button type="button" id="togglePassword" class="absolute right-3 top-3 text-gray-500 hover:text-teal-600">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Confirm Password</label>
-          <input type="password" required class="w-full border border-gray-300 p-3 rounded">
+          <input type="password" required class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-teal-500 outline-none" placeholder="••••••••">
         </div>
-        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 rounded">Sign Up</button>
+        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 rounded-lg transition">Sign Up</button>
       </form>
-      <p class="text-center text-sm text-gray-500 mt-4">
+
+      <div class="mt-6 space-y-3">
+        <button class="w-full border border-gray-300 py-2 rounded-lg flex items-center justify-center space-x-2 hover:bg-gray-100 transition">
+          <i class="fab fa-google text-red-500"></i>
+          <span>Sign up with Google</span>
+        </button>
+        <button class="w-full border border-gray-300 py-2 rounded-lg flex items-center justify-center space-x-2 hover:bg-gray-100 transition">
+          <i class="fab fa-facebook text-blue-600"></i>
+          <span>Sign up with Facebook</span>
+        </button>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
         Already have an account?
-        <a href="signin.html" class="text-teal-600 hover:text-teal-700">Sign in</a>
+        <a href="signin.html" class="text-teal-600 hover:text-teal-700 font-semibold">Sign in</a>
       </p>
     </div>
   </section>
 
   <footer class="bg-gray-800 text-white text-center p-6 mt-12">
     <p>© 2025 TechLoom Studio. All rights reserved.</p>
+    <div class="mt-2 space-x-3">
+      <a href="#" class="text-gray-400 hover:text-teal-400"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="text-gray-400 hover:text-teal-400"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="text-gray-400 hover:text-teal-400"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="text-gray-400 hover:text-teal-400"><i class="fab fa-instagram"></i></a>
+    </div>
   </footer>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    togglePassword.addEventListener('click', () => {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      togglePassword.innerHTML = type === 'password'
+        ? '<i class="far fa-eye"></i>'
+        : '<i class="far fa-eye-slash"></i>';
+    });
+  </script>
+
 </body>
 </html>
