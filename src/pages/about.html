@@ -4,74 +4,98 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About – TechLoom Studio</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Dark Mode Script -->
+  <script type="module" src="../../utils/themeutils.js"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
-  <nav class="bg-white shadow">
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+  <!-- Navbar -->
+  <nav class="bg-white dark:bg-gray-800 shadow fixed top-0 w-full z-50 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div class="text-2xl font-bold text-teal-600">TechLoom Studio</div>
-      <div class="space-x-4">
-        <a href="../../index.html">Home</a>
-        <a href="about.html" class="text-teal-600">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="signup.html">Sign Up</a>
-        <a href="signin.html">Sign In</a>
+      <div class="text-2xl font-bold text-teal-600 dark:text-teal-400">TechLoom Studio</div>
+      <div class="space-x-4 flex items-center">
+        <a href="../../index.html" class="hover:text-teal-600 dark:hover:text-teal-400">Home</a>
+        <a href="about.html" class="text-teal-600 dark:text-teal-400 font-semibold">About</a>
+        <a href="contact.html" class="hover:text-teal-600 dark:hover:text-teal-400">Contact</a>
+        <a href="signup.html" class="hover:text-teal-600 dark:hover:text-teal-400">Sign Up</a>
+        <a href="signin.html" class="hover:text-teal-600 dark:hover:text-teal-400">Sign In</a>
+        <button id="darkModeToggle" class="bg-teal-600 dark:bg-teal-700 text-white px-3 py-1 rounded hover:bg-teal-700 dark:hover:bg-teal-600 transition">
+          🌙
+        </button>
       </div>
     </div>
   </nav>
 
-  <section class="py-16 max-w-6xl mx-auto px-4 space-y-16">
+  <div class="pt-20"></div> <!-- Spacer for fixed navbar -->
+
+  <!-- About Section -->
+  <main class="py-16 max-w-6xl mx-auto px-4 space-y-16 transition-colors duration-300">
     <div class="text-center">
-      <h1 class="text-4xl font-bold text-teal-600 mb-4">About TechLoom Studio</h1>
-      <p class="text-lg text-gray-700">Empowering businesses through custom technology solutions.</p>
+      <h1 class="text-4xl font-bold text-teal-600 dark:text-teal-400 mb-4">About TechLoom Studio</h1>
+      <p class="text-lg text-gray-700 dark:text-gray-300">Empowering businesses through custom technology solutions.</p>
     </div>
 
-    <div class="bg-white p-6 shadow rounded">
-      <h2 class="text-2xl font-semibold text-teal-600 mb-2">Our Journey</h2>
-      <p class="text-gray-600">Since 2020, TechLoom Studio has helped startups and enterprises create impactful digital products using modern technologies and lean methodologies.</p>
+    <div class="bg-white dark:bg-gray-800 p-6 shadow rounded transition-colors duration-300">
+      <h2 class="text-2xl font-semibold text-teal-600 dark:text-teal-400 mb-2">Our Journey</h2>
+      <p class="text-gray-600 dark:text-gray-300">
+        Since 2020, TechLoom Studio has helped startups and enterprises create impactful digital products using modern technologies and lean methodologies.
+      </p>
     </div>
 
-    <div class="bg-white p-6 shadow rounded">
-      <h2 class="text-xl font-semibold text-teal-600 mb-2">What Our Clients Say</h2>
-      <p class="italic text-gray-700">"Reliable, fast, and professional. They feel like part of our team!"</p>
-      <p class="mt-2 font-medium text-teal-600">— M. Ali, CTO of BizSpark</p>
+    <div class="bg-white dark:bg-gray-800 p-6 shadow rounded transition-colors duration-300">
+      <h2 class="text-xl font-semibold text-teal-600 dark:text-teal-400 mb-2">What Our Clients Say</h2>
+      <p class="italic text-gray-700 dark:text-gray-300">
+        "Reliable, fast, and professional. They feel like part of our team!"
+      </p>
+      <p class="mt-2 font-medium text-teal-600 dark:text-teal-400">— M. Ali, CTO of BizSpark</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white p-4 rounded shadow text-center">
-        <h3 class="text-2xl font-bold text-teal-600">50+</h3>
-        <p class="text-gray-600">Clients</p>
+      <div class="bg-white dark:bg-gray-800 p-4 rounded shadow text-center transition-colors duration-300">
+        <h3 class="text-2xl font-bold text-teal-600 dark:text-teal-400">50+</h3>
+        <p class="text-gray-600 dark:text-gray-300">Clients</p>
       </div>
-      <div class="bg-white p-4 rounded shadow text-center">
-        <h3 class="text-2xl font-bold text-teal-600">5+</h3>
-        <p class="text-gray-600">Years Experience</p>
+      <div class="bg-white dark:bg-gray-800 p-4 rounded shadow text-center transition-colors duration-300">
+        <h3 class="text-2xl font-bold text-teal-600 dark:text-teal-400">5+</h3>
+        <p class="text-gray-600 dark:text-gray-300">Years Experience</p>
       </div>
-      <div class="bg-white p-4 rounded shadow text-center">
-        <h3 class="text-2xl font-bold text-teal-600">200+</h3>
-        <p class="text-gray-600">Projects</p>
+      <div class="bg-white dark:bg-gray-800 p-4 rounded shadow text-center transition-colors duration-300">
+        <h3 class="text-2xl font-bold text-teal-600 dark:text-teal-400">200+</h3>
+        <p class="text-gray-600 dark:text-gray-300">Projects</p>
       </div>
-      <div class="bg-white p-4 rounded shadow text-center">
-        <h3 class="text-2xl font-bold text-teal-600">24/7</h3>
-        <p class="text-gray-600">Support</p>
+      <div class="bg-white dark:bg-gray-800 p-4 rounded shadow text-center transition-colors duration-300">
+        <h3 class="text-2xl font-bold text-teal-600 dark:text-teal-400">24/7</h3>
+        <p class="text-gray-600 dark:text-gray-300">Support</p>
       </div>
     </div>
 
-    <div class="bg-white p-6 shadow rounded">
-      <h2 class="text-xl font-semibold text-teal-600 mb-4">Meet Our Team</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 shadow rounded transition-colors duration-300">
+      <h2 class="text-xl font-semibold text-teal-600 dark:text-teal-400 mb-4">Meet Our Team</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="text-center">
-          <h3 class="font-semibold">Sarah Ahmad</h3>
-          <p class="text-gray-500">Lead Developer</p>
+          <h3 class="font-semibold text-gray-800 dark:text-gray-200">Sarah Ahmad</h3>
+          <p class="text-gray-500 dark:text-gray-400">Lead Developer</p>
         </div>
         <div class="text-center">
-          <h3 class="font-semibold">Usman Raza</h3>
-          <p class="text-gray-500">Project Manager</p>
+          <h3 class="font-semibold text-gray-800 dark:text-gray-200">Usman Raza</h3>
+          <p class="text-gray-500 dark:text-gray-400">Project Manager</p>
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <footer class="bg-gray-800 text-white text-center p-6 mt-12">
+  <!-- Footer -->
+  <footer class="bg-gray-800 dark:bg-gray-950 text-white text-center p-6 mt-12 transition-colors duration-300">
     <p>© 2025 TechLoom Studio. All rights reserved.</p>
   </footer>
 </body>

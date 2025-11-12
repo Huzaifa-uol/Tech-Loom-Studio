@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Guessing Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="./src/pages/index.js"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-teal-100 to-teal-300 text-gray-800">
+
+  <div class="bg-white shadow-2xl rounded-2xl p-8 text-center w-96 border border-gray-200">
+    <h1 class="text-3xl font-bold text-teal-600 mb-4">Guess the Number 🎯</h1>
+    <p class="text-gray-600 mb-6">Enter a number between <strong>1 and 100</strong></p>
+
+    <input 
+      type="number" 
+      id="userInput" 
+      placeholder="Enter your guess" 
+      min="1" 
+      max="10"
+      class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-500 text-center mb-4"
+    />
+
+    <button 
+      onclick="checkGuess()" 
+      class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition-all duration-300"
+    >
+      Submit
+    </button>
+
+    <p id="message" class="text-lg font-medium mt-6"></p>
+  </div>
+
+</body>
+</html>

@@ -2,179 +2,200 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home – TechLoom Studio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Dark Mode JS -->
+  <script type="module" src="./utils/themeutils.js"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
-  <!-- Navbar -->
-  <nav class="bg-white shadow fixed top-0 w-full z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div class="text-2xl font-bold text-teal-600">TechLoom Studio</div>
 
-      <div class="md:hidden">
-        <button onclick="toggleMenu()" class="text-teal-600 focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
-               viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+  <!-- ===== HEADER ===== -->
+  <header class="fixed top-0 w-full z-50 bg-white dark:bg-gray-800 shadow transition-colors duration-300">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">TechLoom Studio</h1>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex space-x-6 items-center">
+        <li><a href="index.html" class="text-teal-600 dark:text-teal-400 font-medium">Home</a></li>
+        <li><a href="./src/pages/about.html" class="hover:text-teal-600 dark:hover:text-teal-400">About</a></li>
+        <li><a href="./src/pages/contact.html" class="hover:text-teal-600 dark:hover:text-teal-400">Contact</a></li>
+        <li><a href="./src/pages/signup.html" class="hover:text-teal-600 dark:hover:text-teal-400">Sign Up</a></li>
+        <li><a href="./src/pages/signin.html" class="hover:text-teal-600 dark:hover:text-teal-400">Sign In</a></li>
+
+        <!-- Dark Mode Button -->
+        <button id="darkModeToggle"
+          class="bg-teal-600 dark:bg-teal-700 text-white px-3 py-2 rounded hover:bg-teal-700 dark:hover:bg-teal-600 transition">
+          🌙
         </button>
-      </div>
+      </ul>
 
-      <div id="menu" class="hidden md:flex space-x-4 md:items-center">
-        <a href="index.html" class="text-teal-600">Home</a>
-        <a href="./src/pages/about.html">About</a>
-        <a href="./src/pages/contact.html">Contact</a>
-        <a href="./src/pages/signup.html">Sign Up</a>
-        <a href="./src/pages/signin.html">Sign In</a>
-      </div>
-    </div>
+      <!-- Mobile Button -->
+      <button onclick="toggleMenu()" class="md:hidden text-teal-600 dark:text-teal-400 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
 
-    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 space-y-2 bg-white">
-      <a href="index.html" class="block text-teal-600">Home</a>
+    <!-- Mobile Menu -->
+    <nav id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-800 px-4 pb-4 space-y-2 transition-colors duration-300">
+      <a href="index.html" class="block text-teal-600 dark:text-teal-400">Home</a>
       <a href="./src/pages/about.html" class="block">About</a>
       <a href="./src/pages/contact.html" class="block">Contact</a>
       <a href="./src/pages/signup.html" class="block">Sign Up</a>
       <a href="./src/pages/signin.html" class="block">Sign In</a>
-    </div>
-  </nav>
 
-  <div class="pt-20"></div> <!-- Spacer for fixed navbar -->
+      <button id="darkModeToggleMobile"
+        class="w-full bg-teal-600 dark:bg-teal-700 text-white px-3 py-2 rounded hover:bg-teal-700 dark:hover:bg-teal-600 transition">
+        🌙 Toggle Dark Mode
+      </button>
+    </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section class="bg-teal-600 text-white py-20 text-center">
-    <h1 class="text-4xl font-bold mb-4">Build Smarter with TechLoom Studio</h1>
-    <p class="text-lg">Innovative Software Solutions Tailored to Your Business</p>
-  </section>
+  <div class="pt-20"></div>
 
-  <!-- Services -->
-  <section class="max-w-6xl mx-auto p-6 space-y-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="p-6 bg-white shadow rounded text-center font-medium transition transform hover:bg-teal-100 hover:scale-105 hover:text-teal-800 duration-300">Custom Web Apps</div>
-      <div class="p-6 bg-white shadow rounded text-center font-medium transition transform hover:bg-teal-100 hover:scale-105 hover:text-teal-800 duration-300">API Integrations</div>
-      <div class="p-6 bg-white shadow rounded text-center font-medium transition transform hover:bg-teal-100 hover:scale-105 hover:text-teal-800 duration-300">Mobile App Development</div>
-    </div>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <!-- Hero -->
+    <section class="bg-teal-600 dark:bg-teal-700 text-white py-20 text-center transition-colors duration-300">
+      <h2 class="text-4xl font-bold mb-4">Build Smarter with TechLoom Studio</h2>
+      <p class="text-lg">Innovative Software Solutions Tailored to Your Business</p>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="p-6 bg-white shadow rounded text-center font-medium transition transform hover:bg-teal-100 hover:scale-105 hover:text-teal-800 duration-300">UI/UX Design</div>
-      <div class="p-6 bg-white shadow rounded text-center font-medium transition transform hover:bg-teal-100 hover:scale-105 hover:text-teal-800 duration-300">Business Automation</div>
-    </div>
-
-    <div class="bg-white p-6 shadow rounded text-center">
-      <h2 class="text-2xl font-bold text-teal-600">200+ Projects Delivered</h2>
-      <p class="mt-2 text-gray-600">Trusted by startups & enterprises</p>
-    </div>
-
-    <!-- Call to Action -->
-    <div class="bg-teal-100 p-6 rounded shadow text-center">
-      <h3 class="text-xl font-semibold text-teal-700 mb-2">Ready to Transform Your Business?</h3>
-      <a href="./src/pages/contact.html" class="inline-block mt-2 bg-teal-600 text-white px-6 py-2 rounded hover:bg-teal-700 transition duration-300">Contact Us</a>
-    </div>
-
-    <!-- Testimonial -->
-    <div class="bg-white p-6 shadow rounded text-center">
-      <p class="italic text-gray-700">"TechLoom Studio delivered a powerful custom CRM that streamlined our operations."</p>
-      <p class="mt-2 font-medium text-teal-600">— Huzaifa Arif, CEO at TechLoom Studio</p>
-    </div>
-
-    <!-- Newsletter -->
-    <div class="bg-white p-6 shadow rounded text-center">
-      <h4 class="text-lg font-semibold mb-2">Subscribe to Our Newsletter</h4>
-      <input type="email" placeholder="Your email" class="border p-2 rounded w-64 mb-2" />
-      <div>
-        <button class="bg-teal-600 text-white px-4 py-2 rounded hover:bg-teal-700 transition duration-300">Subscribe</button>
+    <!-- Services -->
+    <section class="max-w-6xl mx-auto p-6 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center font-medium hover:bg-teal-100 dark:hover:bg-gray-700 hover:scale-105 hover:text-teal-800 dark:hover:text-teal-300 transition duration-300">Custom Web Apps</div>
+        <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center font-medium hover:bg-teal-100 dark:hover:bg-gray-700 hover:scale-105 hover:text-teal-800 dark:hover:text-teal-300 transition duration-300">API Integrations</div>
+        <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center font-medium hover:bg-teal-100 dark:hover:bg-gray-700 hover:scale-105 hover:text-teal-800 dark:hover:text-teal-300 transition duration-300">Mobile App Development</div>
       </div>
-    </div>
-  </section>
 
-  <!-- New Section: Portfolio -->
-  <section class="bg-gray-100 py-16">
-    <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl font-bold text-teal-600 mb-6">Our Recent Projects</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white shadow rounded overflow-hidden">
-          <img src="https://picsum.photos/400/250?random=1" alt="" class="w-full h-48 object-cover">
-          <div class="p-4">
-            <h3 class="text-lg font-semibold">E-Commerce Platform</h3>
-            <p class="text-gray-600 text-sm mt-2">A custom-built online store solution with seamless checkout.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center font-medium hover:bg-teal-100 dark:hover:bg-gray-700 hover:scale-105 hover:text-teal-800 dark:hover:text-teal-300 transition duration-300">UI/UX Design</div>
+        <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center font-medium hover:bg-teal-100 dark:hover:bg-gray-700 hover:scale-105 hover:text-teal-800 dark:hover:text-teal-300 transition duration-300">Business Automation</div>
+      </div>
+
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded text-center transition-colors duration-300">
+        <h3 class="text-2xl font-bold text-teal-600 dark:text-teal-400">200+ Projects Delivered</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Trusted by startups & enterprises</p>
+      </div>
+
+      <div class="bg-teal-100 dark:bg-gray-700 p-6 rounded shadow text-center transition-colors duration-300">
+        <h3 class="text-xl font-semibold text-teal-700 dark:text-teal-300 mb-2">Ready to Transform Your Business?</h3>
+        <a href="./src/pages/contact.html" class="inline-block mt-2 bg-teal-600 dark:bg-teal-700 text-white px-6 py-2 rounded hover:bg-teal-700 dark:hover:bg-teal-600 transition duration-300">Contact Us</a>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 p-6 shadow rounded text-center transition-colors duration-300">
+        <p class="italic text-gray-700 dark:text-gray-300">"TechLoom Studio delivered a powerful custom CRM that streamlined our operations."</p>
+        <p class="mt-2 font-medium text-teal-600 dark:text-teal-400">— Huzaifa Arif, CEO</p>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 p-6 shadow rounded text-center transition-colors duration-300">
+        <h4 class="text-lg font-semibold mb-2">Subscribe to Our Newsletter</h4>
+        <input type="email" placeholder="Your email" class="border p-2 rounded w-64 mb-2 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600" />
+        <div>
+          <button class="bg-teal-600 dark:bg-teal-700 text-white px-4 py-2 rounded hover:bg-teal-700 dark:hover:bg-teal-600 transition duration-300">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="bg-gray-100 dark:bg-gray-900 py-16 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-teal-600 dark:text-teal-400 mb-6">Our Recent Projects</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-gray-800 shadow rounded overflow-hidden">
+            <img src="https://picsum.photos/400/250?random=1" alt="" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">E-Commerce Platform</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">Custom-built online store solution with seamless checkout.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 shadow rounded overflow-hidden">
+            <img src="https://picsum.photos/400/250?random=2" alt="" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Healthcare Dashboard</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">Analytics platform for hospital management and performance tracking.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 shadow rounded overflow-hidden">
+            <img src="https://picsum.photos/400/250?random=3" alt="" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Finance Mobile App</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">A secure, user-friendly app for tracking and budgeting expenses.</p>
+            </div>
           </div>
         </div>
-        <div class="bg-white shadow rounded overflow-hidden">
-          <img src="https://picsum.photos/400/250?random=2" alt="" class="w-full h-48 object-cover">
-          <div class="p-4">
-            <h3 class="text-lg font-semibold">Healthcare Dashboard</h3>
-            <p class="text-gray-600 text-sm mt-2">Analytics platform for hospital management and performance tracking.</p>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="max-w-6xl mx-auto py-16 px-6 text-center">
+      <h2 class="text-3xl font-bold text-teal-600 dark:text-teal-400 mb-8">Meet Our Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white dark:bg-gray-800 p-6 shadow rounded">
+          <img src="https://i.pravatar.cc/150?img=11" class="mx-auto rounded-full mb-4" />
+          <h3 class="font-semibold">Huzaifa Arif</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">CEO & Founder</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 shadow rounded">
+          <img src="https://i.pravatar.cc/150?img=12" class="mx-auto rounded-full mb-4" />
+          <h3 class="font-semibold">Ali Raza</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Lead Developer</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 shadow rounded">
+          <img src="https://i.pravatar.cc/150?img=13" class="mx-auto rounded-full mb-4" />
+          <h3 class="font-semibold">Humaiyo Khan</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">UI/UX Designer</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 shadow rounded">
+          <img src="https://i.pravatar.cc/150?img=14" class="mx-auto rounded-full mb-4" />
+          <h3 class="font-semibold">Ahmed Malik</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Project Manager</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-teal-50 dark:bg-gray-800 py-16 transition-colors duration-300">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-teal-700 dark:text-teal-300 text-center mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-semibold text-teal-600 dark:text-teal-400">1. How long does a project take?</h3>
+            <p class="text-gray-700 dark:text-gray-300">It depends on complexity — small projects take 2–4 weeks; large systems may take months.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-teal-600 dark:text-teal-400">2. Do you offer maintenance?</h3>
+            <p class="text-gray-700 dark:text-gray-300">Yes! We provide ongoing updates and support for smooth operations.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-teal-600 dark:text-teal-400">3. Can you integrate with existing software?</h3>
+            <p class="text-gray-700 dark:text-gray-300">Absolutely — we specialize in seamless API integrations.</p>
           </div>
         </div>
-        <div class="bg-white shadow rounded overflow-hidden">
-          <img src="https://picsum.photos/400/250?random=3" alt="" class="w-full h-48 object-cover">
-          <div class="p-4">
-            <h3 class="text-lg font-semibold">Finance Mobile App</h3>
-            <p class="text-gray-600 text-sm mt-2">A secure, user-friendly app for tracking and budgeting expenses.</p>
-          </div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- New Section: Our Team -->
-  <section class="max-w-6xl mx-auto py-16 px-6">
-    <h2 class="text-3xl font-bold text-teal-600 text-center mb-8">Meet Our Team</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-      <div class="bg-white p-6 shadow rounded">
-        <img src="https://i.pravatar.cc/150?img=11" class="mx-auto rounded-full mb-4" />
-        <h3 class="font-semibold">Huzaifa Arif</h3>
-        <p class="text-sm text-gray-600">CEO & Founder</p>
-      </div>
-      <div class="bg-white p-6 shadow rounded">
-        <img src="https://i.pravatar.cc/150?img=12" class="mx-auto rounded-full mb-4" />
-        <h3 class="font-semibold">Ali Raza</h3>
-        <p class="text-sm text-gray-600">Lead Developer</p>
-      </div>
-      <div class="bg-white p-6 shadow rounded">
-        <img src="https://i.pravatar.cc/150?img=13" class="mx-auto rounded-full mb-4" />
-        <h3 class="font-semibold">Humaiyo Khan</h3>
-        <p class="text-sm text-gray-600">UI/UX Designer</p>
-      </div>
-      <div class="bg-white p-6 shadow rounded">
-        <img src="https://i.pravatar.cc/150?img=14" class="mx-auto rounded-full mb-4" />
-        <h3 class="font-semibold">Ahmed Malik</h3>
-        <p class="text-sm text-gray-600">Project Manager</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- New Section: FAQ -->
-  <section class="bg-teal-50 py-16">
-    <div class="max-w-4xl mx-auto px-4">
-      <h2 class="text-3xl font-bold text-teal-700 text-center mb-8">Frequently Asked Questions</h2>
-      <div class="space-y-6">
-        <div>
-          <h3 class="font-semibold text-teal-600">1. How long does a project take?</h3>
-          <p class="text-gray-700">It depends on the complexity. Small projects take 2–4 weeks, while larger systems may take several months.</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-teal-600">2. Do you offer maintenance after delivery?</h3>
-          <p class="text-gray-700">Yes, we provide ongoing support and updates to ensure your system runs smoothly.</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-teal-600">3. Can you integrate with our existing software?</h3>
-          <p class="text-gray-700">Absolutely! We specialize in seamless API integrations and system compatibility.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-gray-800 text-white text-center p-6 mt-12">
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-gray-800 dark:bg-gray-950 text-white text-center p-6 mt-12 transition-colors duration-300">
     <p>© 2025 TechLoom Studio. All rights reserved.</p>
   </footer>
 
-  <script>
-    function toggleMenu() {
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileMenu.classList.toggle('hidden');
-    }
-  </script>
 </body>
 </html>
